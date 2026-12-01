@@ -26,3 +26,9 @@ sqlite_data.json
 
 # Temporary backup files
 *.sqlite-backup
+
+# Production database export
+production_data.json
+
+# Database dumps
+*.dump
