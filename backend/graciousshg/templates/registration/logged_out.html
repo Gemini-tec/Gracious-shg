@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+
+{% block bodyclass %}{{ block.super }} g-auth{% endblock %}
+
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+
+{% block content %}
+
+    <div class="g-auth-card">
+
+        <div class="g-auth-brand">
+            <span class="g-brand-mark">G</span>
+            <strong>GRACIOUS SHG</strong>
+            <span>Administration Portal</span>
+        </div>
+
+        <h1 class="g-auth-title">You’re signed out</h1>
+
+        <p class="g-auth-sub">
+            Thank you for using the Gracious SHG Administration Portal.
+            Your session has ended securely.
+        </p>
+
+        <div class="g-auth-actions">
+            <a class="g-auth-btn" href="{% url 'admin:login' %}">Sign in again</a>
+        </div>
+
+    </div>
+
+{% endblock %}

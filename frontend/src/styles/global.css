@@ -1,0 +1,350 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+
+    font-size: 16px;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: var(--font-body);
+
+    background: var(--cream);
+
+    color: var(--text-dark);
+
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================
+   ROOT
+========================= */
+
+#root {
+    min-height: 100vh;
+}
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+
+    color: var(--primary-dark);
+
+    font-family: var(--font-heading);
+
+    font-weight: var(--weight-bold);
+
+    line-height: 1.2;
+}
+
+
+p {
+    margin: 0;
+}
+
+
+strong {
+    font-weight: var(--weight-bold);
+}
+
+
+small {
+    font-size: 0.875rem;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    color: inherit;
+
+    text-decoration: none;
+}
+
+
+a:focus-visible {
+    outline: none;
+
+    box-shadow: var(--focus-ring);
+
+    border-radius: var(--radius-xs);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+
+    cursor: pointer;
+
+    background: none;
+
+    color: inherit;
+}
+
+
+button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.65;
+}
+
+
+button:focus-visible {
+    outline: none;
+
+    box-shadow: var(--focus-ring);
+}
+
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+input,
+textarea,
+select {
+    color: var(--text-dark);
+}
+
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+
+    opacity: 1;
+}
+
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+
+/* =========================
+   SELECT
+========================= */
+
+select {
+    cursor: pointer;
+}
+
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul,
+ol {
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+
+.container-wide {
+    width: min(
+        calc(100% - 40px),
+        var(--container-wide)
+    );
+
+    margin-inline: auto;
+}
+
+
+/* =========================
+   TEXT SELECTION
+========================= */
+
+::selection {
+    background: var(--gold);
+
+    color: var(--white);
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: var(--cream-dark);
+}
+
+
+::-webkit-scrollbar-thumb {
+    background: rgba(59, 42, 31, 0.35);
+
+    border-radius: var(--radius-pill);
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+/* =========================
+   TEXT HELPERS
+========================= */
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+
+.text-gray {
+    color: var(--text-gray);
+}
+
+
+.text-success {
+    color: var(--success);
+}
+
+
+.text-warning {
+    color: var(--warning);
+}
+
+
+.text-danger {
+    color: var(--danger);
+}
+
+
+.text-info {
+    color: var(--info);
+}
+
+
+/* =========================
+   RESPONSIVE CONTAINER
+========================= */
+
+@media (max-width: 576px) {
+
+    .container,
+    .container-wide {
+        width: min(
+            calc(100% - 30px),
+            var(--container-width)
+        );
+    }
+
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}

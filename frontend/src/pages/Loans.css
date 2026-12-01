@@ -1,0 +1,320 @@
+.loans-hero {
+    background: var(--primary-dark);
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.loans-intro {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.loans-intro-content h2 {
+    margin-bottom: 24px;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1.1;
+}
+
+.loans-intro-content h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.loans-intro-content p {
+    max-width: 590px;
+    margin-bottom: 18px;
+    color: var(--text-gray);
+    line-height: 1.8;
+}
+
+.loan-highlight {
+    max-width: 480px;
+    margin-left: auto;
+    padding: 45px;
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(59, 42, 31, 0.07);
+    box-shadow: var(--shadow-md);
+}
+
+.loan-highlight-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(184, 134, 11, 0.1);
+    color: var(--gold);
+    font-size: 1.6rem;
+}
+
+.loan-highlight h3 {
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+}
+
+.loan-highlight > p {
+    margin-bottom: 25px;
+    color: var(--text-gray);
+    line-height: 1.7;
+}
+
+.loan-highlight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.loan-highlight-list div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.loan-highlight-list i {
+    color: var(--green);
+}
+
+/* =========================
+   LOAN PROCESS
+========================= */
+
+.loan-process {
+    padding: 100px 0;
+    background: var(--cream);
+}
+
+.loans-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.loans-heading .section-label {
+    justify-content: center;
+}
+
+.loans-heading h2 {
+    margin-bottom: 20px;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.loans-heading h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.loans-heading p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--text-gray);
+    line-height: 1.8;
+}
+
+.loan-step {
+    height: 100%;
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(59, 42, 31, 0.06);
+    box-shadow: var(--shadow-sm);
+}
+
+.loan-step-number {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.loan-step-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(184, 134, 11, 0.1);
+    color: var(--gold);
+    font-size: 1.25rem;
+}
+
+.loan-step h3 {
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+}
+
+.loan-step p {
+    margin: 0;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.loan-features {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.loan-feature-card {
+    height: 100%;
+    padding: 35px;
+    border: 1px solid rgba(59, 42, 31, 0.08);
+    border-radius: var(--radius-lg);
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.loan-feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-md);
+}
+
+.loan-feature-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(184, 134, 11, 0.1);
+    color: var(--gold);
+    font-size: 1.35rem;
+}
+
+.loan-feature-card h3 {
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+}
+
+.loan-feature-card p {
+    margin: 0;
+    color: var(--text-gray);
+    line-height: 1.75;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.loans-cta {
+    padding: 90px 0;
+    background: var(--primary-dark);
+}
+
+.loans-cta-content {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.loans-cta-content h2 {
+    margin-bottom: 20px;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+}
+
+.loans-cta-content h2 span {
+    display: block;
+    color: var(--light-gold);
+}
+
+.loans-cta-content > p {
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+}
+
+.loans-cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+    .loans-intro,
+    .loan-process,
+    .loan-features {
+        padding: 80px 0;
+    }
+
+    .loans-intro-content {
+        text-align: center;
+    }
+
+    .loans-intro-content .section-label {
+        justify-content: center;
+    }
+
+    .loans-intro-content p {
+        margin-inline: auto;
+    }
+
+    .loan-highlight {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .loans-intro,
+    .loan-process,
+    .loan-features {
+        padding: 65px 0;
+    }
+
+    .loan-highlight {
+        padding: 30px;
+    }
+
+    .loan-step,
+    .loan-feature-card {
+        padding: 28px;
+    }
+
+    .loans-cta {
+        padding: 70px 0;
+    }
+
+    .loans-cta-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .loans-cta-actions a {
+        width: 100%;
+        max-width: 280px;
+    }
+}

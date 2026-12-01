@@ -1,0 +1,121 @@
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
+import logo from '../assets/gracious-logo.png'
+import './MemberLayout.css'
+
+
+function MemberLayout() {
+    const { user, logout } = useAuth()
+    const navigate = useNavigate()
+
+    const handleLogout = async () => {
+        await logout()
+        navigate('/login')
+    }
+
+    return (
+        <div className="member-layout">
+
+            {/* Sidebar */}
+            <aside className="member-sidebar">
+
+                <div className="member-sidebar-brand">
+                    <img
+                        src={logo}
+                        alt="Gracious SHG Logo"
+                    />
+
+                    <span>Gracious SHG</span>
+                </div>
+
+                <nav className="member-navigation">
+
+                    <NavLink to="/member/dashboard">
+                        <i className="bi bi-grid"></i>
+                        <span>Dashboard</span>
+                    </NavLink>
+
+                    <NavLink to="/member/savings">
+                        <i className="bi bi-piggy-bank"></i>
+                        <span>Savings</span>
+                    </NavLink>
+
+                    <NavLink to="/member/loans">
+                        <i className="bi bi-cash-stack"></i>
+                        <span>Loans</span>
+                    </NavLink>
+
+                    <NavLink to="/member/transactions">
+                        <i className="bi bi-receipt"></i>
+                        <span>Transactions</span>
+                    </NavLink>
+
+                    <NavLink to="/member/payments">
+                        <i className="bi bi-phone"></i>
+                        <span>Payments</span>
+                    </NavLink>
+
+                    <NavLink to="/member/profile">
+                        <i className="bi bi-person"></i>
+                        <span>Profile</span>
+                    </NavLink>
+
+                </nav>
+
+                <button
+                    type="button"
+                    className="member-logout"
+                    onClick={handleLogout}
+                >
+                    <i className="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+
+            </aside>
+
+
+            {/* Main Content */}
+            <div className="member-main">
+
+                <header className="member-header">
+
+                    <div>
+                        <span className="member-header-label">
+                            MEMBER PORTAL
+                        </span>
+
+                        <h1>
+                            Welcome, {user?.full_name || 'Member'}
+                        </h1>
+                    </div>
+
+                    <div className="member-header-profile">
+                        <div className="member-avatar">
+                            <i className="bi bi-person"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                {user?.full_name || 'Member'}
+                            </strong>
+
+                            <span>
+                                {user?.membership_number || 'Member'}
+                            </span>
+                        </div>
+                    </div>
+
+                </header>
+
+                <main className="member-content">
+                    <Outlet />
+                </main>
+
+            </div>
+
+        </div>
+    )
+}
+
+export default MemberLayout;

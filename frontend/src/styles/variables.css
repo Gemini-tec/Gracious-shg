@@ -1,0 +1,179 @@
+:root {
+    /* =========================
+       GRACIOUS COLOR SYSTEM
+    ========================= */
+
+    --primary-dark: #3b2a1f;
+
+    --primary-dark-soft: #4a3629;
+
+    --gold: #b8860b;
+
+    --light-gold: #d4a72c;
+
+    --gold-soft: #f3e8c8;
+
+    --cream: #f8f5ef;
+
+    --cream-dark: #eee8dd;
+
+    --white: #ffffff;
+
+
+    /* =========================
+       TEXT COLORS
+    ========================= */
+
+    --text-dark: #2f2925;
+
+    --text-gray: #66605b;
+
+    --text-light: #8a817a;
+
+    --text-muted: #a49c95;
+
+
+    /* =========================
+       BRAND GREEN
+    ========================= */
+
+    --green: #5f7f45;
+
+    --green-dark: #4d6938;
+
+    --green-soft: #eaf1e5;
+
+
+    /* =========================
+       SEMANTIC COLORS
+    ========================= */
+
+    --success: #4f7d3a;
+
+    --success-soft: #eaf4e5;
+
+    --warning: #b8860b;
+
+    --warning-soft: #fff5d9;
+
+    --danger: #b94a48;
+
+    --danger-soft: #fbeaea;
+
+    --info: #4f708c;
+
+    --info-soft: #eaf2f7;
+
+
+    /* =========================
+       BORDERS
+    ========================= */
+
+    --border-color: rgba(59, 42, 31, 0.10);
+
+    --border-light: rgba(59, 42, 31, 0.06);
+
+    --border-dark: rgba(59, 42, 31, 0.18);
+
+
+    /* =========================
+       TYPOGRAPHY
+    ========================= */
+
+    --font-body: "DM Sans", sans-serif;
+
+    --font-heading: "Playfair Display", serif;
+
+
+    /* =========================
+       FONT WEIGHTS
+    ========================= */
+
+    --weight-regular: 400;
+
+    --weight-medium: 500;
+
+    --weight-semibold: 600;
+
+    --weight-bold: 700;
+
+
+    /* =========================
+       LAYOUT
+    ========================= */
+
+    --container-width: 1200px;
+
+    --container-wide: 1320px;
+
+    --navbar-height: 78px;
+
+
+    /* =========================
+       BORDER RADIUS
+    ========================= */
+
+    --radius-xs: 4px;
+
+    --radius-sm: 6px;
+
+    --radius-md: 10px;
+
+    --radius-lg: 16px;
+
+    --radius-xl: 24px;
+
+    --radius-pill: 999px;
+
+
+    /* =========================
+       SHADOWS
+    ========================= */
+
+    --shadow-xs:
+        0 1px 3px rgba(59, 42, 31, 0.06);
+
+    --shadow-sm:
+        0 3px 10px rgba(59, 42, 31, 0.07);
+
+    --shadow-md:
+        0 8px 24px rgba(59, 42, 31, 0.10);
+
+    --shadow-lg:
+        0 16px 40px rgba(59, 42, 31, 0.13);
+
+    --shadow-xl:
+        0 24px 60px rgba(59, 42, 31, 0.16);
+
+
+    /* =========================
+       TRANSITIONS
+    ========================= */
+
+    --transition-fast: 0.2s ease;
+
+    --transition-normal: 0.3s ease;
+
+    --transition-slow: 0.5s ease;
+
+
+    /* =========================
+       FOCUS
+    ========================= */
+
+    --focus-ring:
+        0 0 0 3px rgba(184, 134, 11, 0.20);
+
+
+    /* =========================
+       Z-INDEX
+    ========================= */
+
+    --z-navbar: 1000;
+
+    --z-dropdown: 1100;
+
+    --z-overlay: 9000;
+
+    --z-transition: 99999;
+}

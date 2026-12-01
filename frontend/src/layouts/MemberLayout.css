@@ -1,0 +1,260 @@
+.member-layout {
+    min-height: 100vh;
+    display: flex;
+    background: var(--cream);
+}
+
+
+/* Sidebar */
+
+.member-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: var(--primary-dark);
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+}
+
+.member-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+}
+
+.member-sidebar-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.member-sidebar-brand span {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+
+/* Navigation */
+
+.member-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.member-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.member-navigation a i {
+    font-size: 1.05rem;
+}
+
+.member-navigation a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.member-navigation a.active {
+    color: var(--white);
+    background: var(--gold);
+}
+
+
+/* Logout */
+
+.member-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: auto;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.92rem;
+    text-align: left;
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.member-logout:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.member-logout i {
+    font-size: 1.05rem;
+}
+
+
+/* Main */
+
+.member-main {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.member-header {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 35px;
+    background: var(--white);
+    border-bottom: 1px solid rgba(59, 42, 31, 0.08);
+}
+
+.member-header-label {
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.member-header h1 {
+    margin: 4px 0 0;
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+
+.member-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.member-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--gold);
+    font-size: 1.15rem;
+}
+
+.member-header-profile strong {
+    display: block;
+    color: var(--text-dark);
+    font-size: 0.88rem;
+}
+
+.member-header-profile span {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-light);
+    font-size: 0.75rem;
+}
+
+
+/* Content */
+
+.member-content {
+    padding: 35px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 900px) {
+
+    .member-sidebar {
+        width: 220px;
+    }
+
+    .member-main {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
+
+    .member-header {
+        padding: 20px 25px;
+    }
+
+    .member-content {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .member-sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .member-sidebar-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .member-sidebar-brand span {
+        display: none;
+    }
+
+    .member-sidebar-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .member-navigation a,
+    .member-logout {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .member-navigation a span,
+    .member-logout span {
+        display: none;
+    }
+
+    .member-main {
+        width: calc(100% - 70px);
+        margin-left: 70px;
+    }
+
+    .member-header {
+        padding: 18px;
+    }
+
+    .member-header-profile > div:last-child {
+        display: none;
+    }
+
+    .member-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .member-content {
+        padding: 18px;
+    }
+}

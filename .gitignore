@@ -1,0 +1,28 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local Django database
+db.sqlite3
+
+# Sensitive local files
+cookies.txt
+
+# Node
+node_modules/
+
+# Build output
+dist/
+
+# Local database backups / exports
+db.sqlite3.backup
+sqlite_data.json
+
+# VS Code
+.vscode/
+
+# Temporary backup files
+*.sqlite-backup

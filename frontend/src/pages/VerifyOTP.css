@@ -1,0 +1,464 @@
+/* ========================================
+   VERIFY OTP PAGE
+======================================== */
+
+.verify-otp-page {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--primary-dark);
+}
+
+
+/* ========================================
+   VERIFY OTP SECTION
+======================================== */
+
+.verify-otp-section {
+    padding: 5rem 0;
+}
+
+
+.verify-otp-wrapper {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.verify-otp-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+
+.verify-otp-header .section-label {
+    display: inline-block;
+
+    margin-bottom: 0.75rem;
+
+    color: var(--gold);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+
+.verify-otp-header h1 {
+    margin: 0;
+
+    color: var(--primary-dark);
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+
+.verify-otp-header h1 span {
+    display: block;
+
+    color: var(--gold);
+}
+
+
+.verify-otp-header p {
+    max-width: 480px;
+
+    margin: 1.25rem auto 0;
+
+    color: #6f665f;
+
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.verify-otp-card {
+    padding: 2.5rem;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(59, 42, 31, 0.08);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(59, 42, 31, 0.08);
+}
+
+
+/* ========================================
+   MEMBERSHIP NUMBER
+======================================== */
+
+.membership-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+    padding: 1rem 1.15rem;
+
+    background: var(--cream);
+
+    border: 1px solid rgba(184, 134, 11, 0.18);
+    border-radius: 6px;
+}
+
+
+.membership-display span {
+    color: #766d66;
+
+    font-size: 0.85rem;
+}
+
+
+.membership-display strong {
+    color: var(--primary-dark);
+
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+
+/* ========================================
+   DEVELOPMENT OTP
+======================================== */
+
+.development-otp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.15rem;
+
+    background: rgba(184, 134, 11, 0.08);
+
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+}
+
+
+.development-otp span {
+    color: #766d66;
+
+    font-size: 0.85rem;
+}
+
+
+.development-otp strong {
+    color: var(--gold);
+
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+}
+
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.verify-otp-error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+
+    color: #842029;
+    background: #f8d7da;
+
+    border: 1px solid #f1aeb5;
+    border-radius: 6px;
+
+    font-size: 0.9rem;
+}
+
+
+.verify-otp-error i {
+    font-size: 1.1rem;
+}
+
+
+/* ========================================
+   SUCCESS MESSAGE
+======================================== */
+
+.verify-otp-success {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+
+    color: #3d6630;
+    background: rgba(95, 127, 69, 0.1);
+
+    border: 1px solid rgba(95, 127, 69, 0.25);
+    border-radius: 6px;
+
+    font-size: 0.9rem;
+}
+
+
+.verify-otp-success i {
+    font-size: 1.1rem;
+}
+
+
+/* ========================================
+   OTP FIELD
+======================================== */
+
+.otp-field label {
+    display: block;
+
+    margin-bottom: 0.5rem;
+
+    color: var(--primary-dark);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+.otp-field input {
+    width: 100%;
+    min-height: 58px;
+
+    padding: 0.75rem 1rem;
+
+    color: var(--primary-dark);
+    background: #ffffff;
+
+    border: 1px solid #d9d1ca;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 600;
+
+    letter-spacing: 0.35em;
+    text-align: center;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+.otp-field input::placeholder {
+    color: #aaa29c;
+
+    font-size: 0.95rem;
+    font-weight: 400;
+
+    letter-spacing: normal;
+}
+
+
+.otp-field input:focus {
+    background: #fffdf9;
+
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+}
+
+
+/* ========================================
+   VERIFY BUTTON
+======================================== */
+
+.verify-otp-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.5rem;
+
+    color: #ffffff;
+    background: var(--primary-dark);
+
+    border: 1px solid var(--primary-dark);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.verify-otp-submit:hover:not(:disabled) {
+    background: var(--gold);
+
+    border-color: var(--gold);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 18px rgba(184, 134, 11, 0.2);
+}
+
+
+.verify-otp-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+.verify-otp-submit:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+}
+
+
+.verify-otp-submit i {
+    font-size: 1rem;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.verify-otp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+
+    border-top: 1px solid rgba(59, 42, 31, 0.08);
+
+    font-size: 0.9rem;
+}
+
+
+.verify-otp-footer span {
+    color: #766d66;
+}
+
+
+.verify-otp-footer a {
+    color: var(--gold);
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+.verify-otp-footer a:hover {
+    color: var(--primary-dark);
+
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 767.98px) {
+
+    .verify-otp-section {
+        padding: 3.5rem 0;
+    }
+
+
+    .verify-otp-header {
+        margin-bottom: 2rem;
+    }
+
+
+    .verify-otp-header h1 {
+        font-size: 2.25rem;
+    }
+
+
+    .verify-otp-header p {
+        padding: 0 0.75rem;
+
+        font-size: 0.95rem;
+    }
+
+
+    .verify-otp-card {
+        padding: 1.5rem;
+
+        border-radius: 8px;
+    }
+
+
+    .membership-display,
+    .development-otp {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+
+    .verify-otp-footer {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .verify-otp-section {
+        padding: 2.5rem 0;
+    }
+
+
+    .verify-otp-card {
+        padding: 1.25rem;
+    }
+
+
+    .verify-otp-header h1 {
+        font-size: 2rem;
+    }
+
+
+    .otp-field input {
+        font-size: 1.2rem;
+
+        letter-spacing: 0.25em;
+    }
+
+}
