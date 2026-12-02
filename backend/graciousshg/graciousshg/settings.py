@@ -195,13 +195,22 @@ MAILERS = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://gracious-shg.netlify.app",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+# Cross-site session and CSRF cookies
+SESSION_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SECURE = True
+
+CSRF_COOKIE_SAMESITE = 'None'
+CSRF_COOKIE_SECURE = True
 
 
 # CSRF
 
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
+    "https://gracious-shg.netlify.app",
 ]
