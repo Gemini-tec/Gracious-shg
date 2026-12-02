@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if subtitle %}{{ subtitle }} | {% endif %}
+    {{ title }} | Gracious SHG Administration
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="gracious-admin-brand">
+    <a href="{% url 'admin:index' %}">
+        <span class="gracious-admin-logo">G</span>
+        <span class="gracious-admin-brand-text">
+            <strong>GRACIOUS</strong>
+            <small>SHG ADMINISTRATION</small>
+        </span>
+    </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'admin/css/gracious-admin.css' %}">
+{% endblock %}
+
+{% block nav-global %}
+{% if user.is_authenticated %}
+<nav class="gracious-sidebar">
+
+    <div class="sidebar-section">
+        <span class="sidebar-section-title">OVERVIEW</span>
+
+        <a href="{% url 'admin:index' %}" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+    </div>
+
+
+    <div class="sidebar-section">
+        <span class="sidebar-section-title">MEMBERSHIP</span>
+
+        <a href="{% url 'admin:members_member_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">M</span>
+            <span>Members</span>
+        </a>
+    </div>
+
+
+    <div class="sidebar-section">
+        <span class="sidebar-section-title">FINANCE</span>
+
+        <a href="{% url 'admin:savings_savings_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">S</span>
+            <span>Savingss</span>
+        </a>
+
+        <a href="{% url 'admin:loans_loan_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">L</span>
+            <span>Loans</span>
+        </a>
+
+        <a href="{% url 'admin:loans_loanrepayment_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">R</span>
+            <span>Loan Repayments</span>
+        </a>
+
+        <a href="{% url 'admin:payments_payment_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">P</span>
+            <span>Payments</span>
+        </a>
+
+        <a href="{% url 'admin:transactions_transaction_changelist' %}" class="sidebar-link">
+            <span class="sidebar-icon">T</span>
+            <span>Transactions</span>
+        </a>
+    </div>
+
+</nav>
+{% endif %}
+{% endblock %}

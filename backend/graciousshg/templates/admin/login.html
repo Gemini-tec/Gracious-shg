@@ -1,0 +1,123 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Gracious SHG Administration | Login{% endblock %}
+
+{% block branding %}
+
+<div id="site-name" class="gracious-admin-brand">
+    <a href="{% url 'admin:index' %}">
+        <span class="gracious-admin-logo">G</span>
+        <span class="gracious-admin-brand-text">
+            <strong>GRACIOUS</strong>
+            <small>SHG ADMINISTRATION</small>
+        </span>
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="gracious-login-page">
+
+<section class="gracious-login-showcase">
+
+    <div class="gracious-login-showcase-inner">
+
+        <img
+            src="{% static 'admin/images/gracious-logo.png' %}"
+            alt="Gracious SHG"
+            class="gracious-login-logo"
+        >
+
+        <div class="gracious-login-showcase-copy">
+            <span class="gracious-login-kicker">
+                GRACIOUS SHG
+            </span>
+
+            <h1>
+                Building Better Lives,<br>
+                <span>Step by Step.</span>
+            </h1>
+
+            <p>
+                Securely manage members, savings, loans and
+                payments from one place.
+            </p>
+        </div>
+
+        <div class="gracious-login-showcase-footer">
+            <span>SHG MANAGEMENT PORTAL</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="gracious-login-panel">
+
+    <div class="gracious-login-form-wrapper">
+
+        <div class="gracious-login-heading">
+            <span>ADMINISTRATION</span>
+
+            <h2>Welcome Back</h2>
+
+            <p>
+                Sign in to continue to your administration dashboard.
+            </p>
+        </div>
+
+        {% if form.errors and not form.non_field_errors %}
+            <p class="errornote">
+                Please correct the error below.
+            </p>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="errornote">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form action="{{ app_path }}" method="post" id="login-form">
+            {% csrf_token %}
+
+            <div class="gracious-login-field">
+                {{ form.username.errors }}
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+                {{ form.username }}
+            </div>
+
+            <div class="gracious-login-field">
+                {{ form.password.errors }}
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+                {{ form.password }}
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="gracious-login-submit">
+                <input type="submit" value="Sign In">
+            </div>
+
+        </form>
+
+        {% if password_reset_url %}
+            <div class="gracious-login-reset">
+                <a href="{{ password_reset_url }}">
+                    Forgot your password?
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+</div>
+{% endblock %}

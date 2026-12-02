@@ -1,0 +1,394 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load admin_dashboard %}
+
+{% block title %}Dashboard | Gracious SHG Administration{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'admin/css/gracious-dashboard.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="{% static 'admin/js/gracious-dashboard.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+    {% get_admin_dashboard_data as dashboard %}
+
+    <div class="gracious-dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <span class="dashboard-eyebrow">GRACIOUS SHG</span>
+                <h1>Administration Dashboard</h1>
+                <p>Monitor your organisation's financial activity and membership.</p>
+            </div>
+
+            <a href="{% url 'admin:members_member_changelist' %}"
+               class="dashboard-action">
+                Manage Members
+            </a>
+        </div>
+
+
+        <!-- KPI CARDS -->
+        <div class="dashboard-kpis">
+
+            <div class="kpi-card">
+                <div class="kpi-icon members-icon">M</div>
+                <div class="kpi-content">
+                    <span>Active Members</span>
+                    <strong>{{ dashboard.kpis.active_members }}</strong>
+                    <small>Currently active</small>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon savings-icon">S</div>
+                <div class="kpi-content">
+                    <span>Total Savings</span>
+                    <strong>KSh {{ dashboard.kpis.total_savings|floatformat:2 }}</strong>
+                    <small>Member savings</small>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon loans-icon">L</div>
+                <div class="kpi-content">
+                    <span>Active Loans</span>
+                    <strong>{{ dashboard.kpis.active_loans }}</strong>
+                    <small>Currently active</small>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon balance-icon">K</div>
+                <div class="kpi-content">
+                    <span>Outstanding Balance</span>
+                    <strong>KSh {{ dashboard.kpis.outstanding_balance|floatformat:2 }}</strong>
+                    <small>Active loan balance</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- MAIN ANALYTICS -->
+        <div class="dashboard-grid">
+
+            <section class="dashboard-panel financial-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-eyebrow">FINANCIAL ACTIVITY</span>
+                        <h2>Financial Overview</h2>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span>
+                            <i class="legend-dot savings-dot"></i>
+                            Savings
+                        </span>
+
+                        <span>
+                            <i class="legend-dot repayment-dot"></i>
+                            Loan Repayments
+                        </span>
+                    </div>
+                </div>
+
+                <div class="chart-summary">
+                    <div>
+                        <span>Total Savings</span>
+                        <strong>
+                            KSh {{ dashboard.kpis.total_savings|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Completed Payments</span>
+                        <strong>
+                            {{ dashboard.kpis.completed_payments }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Pending Payments</span>
+                        <strong>
+                            {{ dashboard.kpis.pending_payments }}
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="main-chart-wrapper">
+                    <canvas
+                        id="financialOverviewChart"
+                        data-labels='{{ dashboard.financial_overview.labels|safe }}'
+                        data-savings='{{ dashboard.financial_overview.savings|safe }}'
+                        data-repayments='{{ dashboard.financial_overview.repayments|safe }}'>
+                    </canvas>
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT STATUS -->
+            <section class="dashboard-panel status-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-eyebrow">PAYMENTS</span>
+                        <h2>Payment Status</h2>
+                    </div>
+                </div>
+
+                <div class="status-chart-wrapper">
+                    <canvas
+                        id="paymentStatusChart"
+                        data-completed="{{ dashboard.payment_status.completed }}"
+                        data-pending="{{ dashboard.payment_status.pending }}"
+                        data-failed="{{ dashboard.payment_status.failed }}">
+                    </canvas>
+                </div>
+
+                <div class="status-total">
+                    <span>Total Payments</span>
+                    <strong>
+                        {{ dashboard.kpis.completed_payments|add:dashboard.kpis.pending_payments|add:dashboard.payment_status.failed }}
+                    </strong>
+                </div>
+
+                <div class="status-list">
+
+                    <div class="status-row">
+                        <span>
+                            <i class="status-dot completed"></i>
+                            Completed
+                        </span>
+                        <strong>{{ dashboard.payment_status.completed }}</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>
+                            <i class="status-dot pending"></i>
+                            Pending
+                        </span>
+                        <strong>{{ dashboard.payment_status.pending }}</strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span>
+                            <i class="status-dot failed"></i>
+                            Failed
+                        </span>
+                        <strong>{{ dashboard.payment_status.failed }}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- SECONDARY ANALYTICS -->
+        <div class="dashboard-grid secondary-grid">
+
+            <section class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-eyebrow">MEMBERSHIP</span>
+                        <h2>Member Overview</h2>
+                    </div>
+                </div>
+
+                <div class="mini-stats">
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Active</span>
+                        <strong>{{ dashboard.member_status.active }}</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Pending</span>
+                        <strong>{{ dashboard.member_status.pending }}</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span class="mini-stat-label">Inactive</span>
+                        <strong>{{ dashboard.member_status.inactive }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="member-bar">
+                    <div
+                        class="member-bar-active"
+                        data-active="{{ dashboard.member_status.active }}"
+                        data-pending="{{ dashboard.member_status.pending }}"
+                        data-inactive="{{ dashboard.member_status.inactive }}">
+                    </div>
+                </div>
+
+            </section>
+
+
+            <section class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-eyebrow">LOANS</span>
+                        <h2>Loan Portfolio</h2>
+                    </div>
+                </div>
+
+                <div class="loan-status-grid">
+
+                    <div>
+                        <span>Active</span>
+                        <strong>{{ dashboard.loan_status.active }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Pending</span>
+                        <strong>{{ dashboard.loan_status.pending }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Completed</span>
+                        <strong>{{ dashboard.loan_status.completed }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Rejected</span>
+                        <strong>{{ dashboard.loan_status.rejected }}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RECENT ACTIVITY -->
+        <section class="dashboard-panel activity-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="panel-eyebrow">LATEST ACTIVITY</span>
+                    <h2>Recent Transactions</h2>
+                </div>
+
+                <a href="{% url 'admin:transactions_transaction_changelist' %}">
+                    View all
+                </a>
+            </div>
+
+            <div class="activity-table-wrapper">
+
+                <table class="activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Member</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for transaction in dashboard.recent_activity %}
+
+                            <tr>
+                                <td>
+                                    <strong>{{ transaction.reference }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ transaction.member }}
+                                </td>
+
+                                <td>
+                                    {{ transaction.type }}
+                                </td>
+
+                                <td>
+                                    KSh {{ transaction.amount|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    <span class="activity-status {{ transaction.status }}">
+                                        {{ transaction.status|title }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ transaction.created_at }}
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No transactions available.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN SHORTCUTS -->
+        <section class="dashboard-panel shortcuts-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="panel-eyebrow">ADMINISTRATION</span>
+                    <h2>Quick Access</h2>
+                </div>
+            </div>
+
+            <div class="shortcut-grid">
+
+                <a href="{% url 'admin:members_member_changelist' %}">
+                    <strong>Members</strong>
+                    <span>Manage member accounts</span>
+                </a>
+
+                <a href="{% url 'admin:savings_savings_changelist' %}">
+                    <strong>Savingss</strong>
+                    <span>View member savings</span>
+                </a>
+
+                <a href="{% url 'admin:loans_loan_changelist' %}">
+                    <strong>Loans</strong>
+                    <span>Manage loan records</span>
+                </a>
+
+                <a href="{% url 'admin:payments_payment_changelist' %}">
+                    <strong>Payments</strong>
+                    <span>Monitor M-Pesa payments</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+{% endblock %}

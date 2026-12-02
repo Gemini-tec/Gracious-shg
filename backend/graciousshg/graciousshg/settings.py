@@ -112,6 +112,10 @@ TEMPLATES = [
         'APP_DIRS': True,
 
         'OPTIONS': {
+            'libraries': {
+                'admin_dashboard': 'members.templatetags.admin_dashboard',
+            },
+
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
@@ -179,6 +183,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email

@@ -32,3 +32,6 @@ production_data.json
 
 # Database dumps
 *.dump
+
+# Django collected static files
+staticfiles/
