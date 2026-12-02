@@ -6,7 +6,7 @@ import {
 } from '../services/api'
 
 
-const API_BASE_URL = 'http://localhost:8000/api'
+const API_BASE_URL = 'https://gracious-shg-api.vercel.app/api'
 
 const AuthContext = createContext(null)
 
