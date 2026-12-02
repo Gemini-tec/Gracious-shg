@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
@@ -9,13 +10,30 @@ function MemberLayout() {
     const { user, logout } = useAuth()
     const navigate = useNavigate()
 
+    const [menuOpen, setMenuOpen] = useState(false)
+
+
     const handleLogout = async () => {
+        setMenuOpen(false)
         await logout()
         navigate('/login')
     }
 
+
+    const closeMenu = () => {
+        setMenuOpen(false)
+    }
+
+
     return (
-        <div className="member-layout">
+        <div className={`member-layout ${menuOpen ? 'menu-open' : ''}`}>
+
+            {/* Mobile Overlay */}
+            <div
+                className="member-mobile-overlay"
+                onClick={closeMenu}
+            ></div>
+
 
             {/* Sidebar */}
             <aside className="member-sidebar">
@@ -29,39 +47,59 @@ function MemberLayout() {
                     <span>Gracious SHG</span>
                 </div>
 
+
                 <nav className="member-navigation">
 
-                    <NavLink to="/member/dashboard">
+                    <NavLink
+                        to="/member/dashboard"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-grid"></i>
                         <span>Dashboard</span>
                     </NavLink>
 
-                    <NavLink to="/member/savings">
+                    <NavLink
+                        to="/member/savings"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-piggy-bank"></i>
                         <span>Savings</span>
                     </NavLink>
 
-                    <NavLink to="/member/loans">
+                    <NavLink
+                        to="/member/loans"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-cash-stack"></i>
                         <span>Loans</span>
                     </NavLink>
 
-                    <NavLink to="/member/transactions">
+                    <NavLink
+                        to="/member/transactions"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-receipt"></i>
                         <span>Transactions</span>
                     </NavLink>
 
-                    <NavLink to="/member/payments">
+                    <NavLink
+                        to="/member/payments"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-phone"></i>
                         <span>Payments</span>
                     </NavLink>
 
-                    <NavLink to="/member/profile">
+                    <NavLink
+                        to="/member/profile"
+                        onClick={closeMenu}
+                    >
                         <i className="bi bi-person"></i>
                         <span>Profile</span>
                     </NavLink>
 
                 </nav>
+
 
                 <button
                     type="button"
@@ -80,7 +118,21 @@ function MemberLayout() {
 
                 <header className="member-header">
 
-                    <div>
+                    {/* Mobile Menu Button */}
+                    <button
+                        type="button"
+                        className={`member-menu-toggle ${menuOpen ? 'active' : ''}`}
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-label="Toggle member navigation"
+                        aria-expanded={menuOpen}
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+
+                    <div className="member-header-title">
                         <span className="member-header-label">
                             MEMBER PORTAL
                         </span>
@@ -90,7 +142,9 @@ function MemberLayout() {
                         </h1>
                     </div>
 
+
                     <div className="member-header-profile">
+
                         <div className="member-avatar">
                             <i className="bi bi-person"></i>
                         </div>
@@ -104,9 +158,11 @@ function MemberLayout() {
                                 {user?.membership_number || 'Member'}
                             </span>
                         </div>
+
                     </div>
 
                 </header>
+
 
                 <main className="member-content">
                     <Outlet />

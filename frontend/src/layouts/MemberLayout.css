@@ -89,6 +89,7 @@
     gap: 13px;
     margin-top: auto;
     padding: 12px 14px;
+    border: none;
     border-radius: var(--radius-sm);
     background: transparent;
     color: rgba(255, 255, 255, 0.68);
@@ -128,6 +129,10 @@
     border-bottom: 1px solid rgba(59, 42, 31, 0.08);
 }
 
+.member-header-title {
+    min-width: 0;
+}
+
 .member-header-label {
     color: var(--gold);
     font-size: 0.72rem;
@@ -147,6 +152,7 @@
     display: flex;
     align-items: center;
     gap: 11px;
+    flex-shrink: 0;
 }
 
 .member-avatar {
@@ -155,6 +161,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--cream);
     color: var(--gold);
@@ -182,7 +189,52 @@
 }
 
 
-/* Mobile */
+/* Mobile Overlay */
+
+.member-mobile-overlay {
+    display: none;
+}
+
+
+/* Mobile Menu Button */
+
+.member-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 7px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+}
+
+.member-menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px auto;
+    background: var(--primary-dark);
+    transition:
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.member-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.member-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.member-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* Tablet */
 
 @media (max-width: 900px) {
 
@@ -205,56 +257,144 @@
 }
 
 
+/* Mobile */
+
 @media (max-width: 700px) {
 
     .member-sidebar {
-        width: 70px;
-        padding: 20px 10px;
+        width: 280px;
+        max-width: 82vw;
+        padding: 28px 18px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .member-layout.menu-open .member-sidebar {
+        transform: translateX(0);
     }
 
     .member-sidebar-brand {
-        justify-content: center;
-        padding: 0;
+        justify-content: flex-start;
+        padding: 0 10px;
+        margin-bottom: 35px;
     }
 
     .member-sidebar-brand span {
-        display: none;
-    }
-
-    .member-sidebar-brand img {
-        width: 40px;
-        height: 40px;
+        display: block;
     }
 
     .member-navigation a,
     .member-logout {
-        justify-content: center;
-        padding: 12px;
+        justify-content: flex-start;
+        padding: 13px 14px;
     }
 
     .member-navigation a span,
     .member-logout span {
-        display: none;
+        display: block;
     }
+
+
+    /* Overlay */
+
+    .member-mobile-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(20, 15, 12, 0.48);
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .member-layout.menu-open .member-mobile-overlay {
+        visibility: visible;
+        opacity: 1;
+    }
+
+
+    /* Main */
 
     .member-main {
-        width: calc(100% - 70px);
-        margin-left: 70px;
+        width: 100%;
+        margin-left: 0;
     }
 
+
+    /* Header */
+
     .member-header {
-        padding: 18px;
+        min-height: 76px;
+        padding: 15px 18px;
+        gap: 12px;
+    }
+
+    .member-menu-toggle {
+        display: block;
+    }
+
+    .member-header-title {
+        flex: 1;
+    }
+
+    .member-header h1 {
+        font-size: 1.15rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .member-header-profile > div:last-child {
         display: none;
     }
 
+    .member-header-profile {
+        gap: 0;
+    }
+
+
+    /* Content */
+
+    .member-content {
+        width: 100%;
+        padding: 20px 16px;
+    }
+}
+
+
+/* Small Phones */
+
+@media (max-width: 400px) {
+
+    .member-header {
+        padding: 14px 14px;
+    }
+
+    .member-menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
     .member-header h1 {
-        font-size: 1.2rem;
+        font-size: 1.05rem;
+    }
+
+    .member-header-label {
+        font-size: 0.65rem;
+        letter-spacing: 1.2px;
+    }
+
+    .member-avatar {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
     }
 
     .member-content {
-        padding: 18px;
+        padding: 18px 14px;
     }
 }

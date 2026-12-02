@@ -683,51 +683,216 @@
 
 @media (max-width: 700px) {
 
+    .gracious-dashboard {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden;
+    }
+
+
+    /* Dashboard Heading */
+
     .dashboard-heading {
+        display: flex;
         align-items: flex-start;
         flex-direction: column;
+        gap: 16px;
+        margin-bottom: 22px;
     }
 
     .dashboard-heading h1 {
         font-size: 25px;
+        line-height: 1.2;
     }
+
+    .dashboard-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .dashboard-action {
+        width: 100%;
+    }
+
+
+    /* KPI Cards */
 
     .dashboard-kpis {
         grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .kpi-card {
+        min-height: 105px;
+        padding: 17px;
+    }
+
+    .kpi-content strong {
+        font-size: 20px;
+    }
+
+
+    /* Main Dashboard Grid */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
     }
 
     .secondary-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
 
-    .chart-summary {
-        flex-wrap: wrap;
-        gap: 18px 28px;
+
+    /* Panels */
+
+    .dashboard-panel {
+        width: 100%;
+        border-radius: 13px;
     }
+
+    .panel-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 19px 18px 0;
+    }
+
+    .panel-header h2 {
+        font-size: 17px;
+    }
+
+    .panel-header > a {
+        font-size: 11px;
+    }
+
+
+    /* Chart Legend */
 
     .chart-legend {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
         align-items: flex-start;
-        gap: 7px;
+        gap: 7px 14px;
+    }
+
+
+    /* Chart Summary */
+
+    .chart-summary {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 18px 18px 10px;
+    }
+
+    .chart-summary div {
+        padding: 11px 13px;
+    }
+
+    .chart-summary strong {
+        font-size: 16px;
+    }
+
+
+    /* Financial Chart */
+
+    .financial-panel {
+        min-height: auto;
     }
 
     .main-chart-wrapper {
-        height: 280px;
+        height: 250px;
+        padding: 8px 12px 18px;
     }
+
+
+    /* Payment Status */
+
+    .status-panel {
+        min-height: auto;
+    }
+
+    .status-chart-wrapper {
+        height: 230px;
+        padding: 15px 18px 0;
+    }
+
+    .status-total {
+        margin:
+            0 18px 8px;
+    }
+
+    .status-list {
+        padding:
+            5px 18px 18px;
+    }
+
+
+    /* Member Overview */
 
     .mini-stats {
         grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 18px;
     }
 
-    .loan-status-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .mini-stat {
+        padding: 13px;
     }
+
+    .member-bar {
+        margin:
+            0 18px 20px;
+    }
+
+
+    /* Loan Portfolio */
+
+    .loan-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 18px;
+    }
+
+    .loan-status-grid div {
+        padding: 14px 9px;
+    }
+
+    .loan-status-grid strong {
+        font-size: 18px;
+    }
+
+
+    /* Activity Table */
+
+    .activity-table-wrapper {
+        padding:
+            15px 14px 18px;
+
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .activity-table {
+        min-width: 650px;
+    }
+
+
+    /* Quick Access */
 
     .shortcut-grid {
         grid-template-columns: 1fr;
+        gap: 9px;
+        padding:
+            17px 18px 18px;
+    }
+
+    .shortcut-grid a {
+        padding: 15px;
     }
 }
-
 
 /* =========================================================
    DASHBOARD — FULL AVAILABLE WIDTH

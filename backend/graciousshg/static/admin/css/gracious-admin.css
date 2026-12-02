@@ -102,42 +102,24 @@ a:hover {
 }
 
 .gracious-admin-logo {
-    width: 44px;
-    height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 44px;
-
-    border-radius: 13px;
-
-    background:
-        linear-gradient(
-            145deg,
-            var(--gracious-gold-light),
-            var(--gracious-gold)
-        );
-
-    color: var(--gracious-white);
-
-    font-size: 22px;
-    font-weight: 800;
-
-    box-shadow:
-        0 5px 14px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
+    width: 46px;
+    height: 46px;
+    display: block;
+    flex: 0 0 46px;
+    object-fit: contain;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
     transition:
-        transform 0.18s ease,
-        box-shadow 0.18s ease;
+        transform 0.18s ease;
 }
 
 .gracious-admin-brand a:hover .gracious-admin-logo {
-    transform: translateY(-1px);
-
-    box-shadow:
-        0 7px 18px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transform: scale(1.03);
+    box-shadow: none;
 }
 
 .gracious-admin-brand-text {
@@ -1515,5 +1497,492 @@ body.login #content-main::after {
 
     .gracious-login-heading h2 {
         font-size: 27px;
+    }
+}
+
+/* =========================================================
+   ADMIN LOGOUT
+   ========================================================= */
+
+.g-auth-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 58px 56px 52px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: var(--gracious-white);
+
+    border: 1px solid rgba(59, 42, 31, 0.08);
+    border-radius: 22px;
+
+    box-shadow:
+        0 28px 70px rgba(59, 42, 31, 0.10),
+        0 10px 28px rgba(59, 42, 31, 0.06),
+        0 2px 6px rgba(59, 42, 31, 0.03);
+}
+
+
+.g-auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 34px;
+}
+
+
+.g-auth-logo {
+    width: 105px;
+    height: auto;
+
+    display: block;
+
+    margin-bottom: 16px;
+
+    object-fit: contain;
+}
+
+
+.g-auth-brand strong {
+    color: var(--gracious-brown);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+}
+
+
+.g-auth-brand > span:last-child {
+    margin-top: 5px;
+
+    color: var(--gracious-muted);
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+.g-auth-title {
+    margin: 0;
+
+    color: var(--gracious-brown);
+
+    font-family: var(--gracious-font-heading);
+    font-size: 34px;
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+}
+
+
+.g-auth-sub {
+    max-width: 410px;
+
+    margin: 14px auto 0;
+
+    color: var(--gracious-muted);
+
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+
+.g-auth-actions {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 34px;
+}
+
+
+.g-auth-btn {
+    min-width: 190px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 22px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--gracious-brown);
+
+    color: var(--gracious-white) !important;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.g-auth-btn:hover,
+.g-auth-btn:focus,
+.g-auth-btn:active {
+    background: var(--gracious-gold);
+
+    color: var(--gracious-white) !important;
+
+    text-decoration: none !important;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(59, 42, 31, 0.12);
+}
+
+
+
+/* Logout Page */
+
+body.g-auth {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(212, 167, 44, 0.045),
+            transparent 35%
+        ),
+        var(--gracious-cream);
+}
+
+
+body.g-auth #container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.g-auth #content {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+    padding: 50px 30px;
+
+    box-sizing: border-box;
+}
+
+
+@media (max-width: 520px) {
+
+    body.g-auth #content {
+        padding:
+            30px 16px;
+    }
+
+    .g-auth-card {
+        padding:
+            42px 24px 38px;
+
+        border-radius: 16px;
+    }
+
+    .g-auth-title {
+        font-size: 28px;
+    }
+
+    .g-auth-sub {
+        font-size: 12.5px;
+    }
+
+    .g-auth-btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ADMIN MOBILE NAVIGATION
+   ========================================================= */
+
+.gracious-mobile-menu-toggle {
+    display: none;
+}
+
+.gracious-mobile-overlay {
+    display: none;
+}
+
+
+@media (max-width: 700px) {
+
+    /* -----------------------------------------------------
+       Admin Header
+       ----------------------------------------------------- */
+
+    body:not(.login) #header {
+        min-height: 64px;
+    }
+
+
+    /* -----------------------------------------------------
+       Mobile Menu Button
+       ----------------------------------------------------- */
+
+    .gracious-mobile-menu-toggle {
+        position: fixed;
+
+        top: 11px;
+        left: 14px;
+
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 5px;
+
+        padding: 0;
+
+        border: 1px solid rgba(59, 42, 31, 0.10);
+        border-radius: 9px;
+
+        background: var(--gracious-white);
+
+        cursor: pointer;
+
+        z-index: 1200;
+
+        box-shadow:
+            0 4px 14px rgba(59, 42, 31, 0.08);
+    }
+
+    .gracious-mobile-menu-toggle span {
+        width: 20px;
+        height: 2px;
+
+        display: block;
+
+        border-radius: 99px;
+
+        background: var(--gracious-brown);
+
+        transition:
+            transform 0.2s ease,
+            opacity 0.2s ease;
+    }
+
+
+    /* -----------------------------------------------------
+       Mobile Sidebar
+       ----------------------------------------------------- */
+
+    .gracious-sidebar {
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 280px;
+        max-width: 82vw;
+
+        padding:
+            88px
+            18px
+            24px;
+
+        transform: translateX(-100%);
+
+        transition:
+            transform 0.28s ease;
+
+        z-index: 1150;
+
+        box-shadow:
+            12px 0 35px rgba(0, 0, 0, 0.18);
+    }
+
+
+    body.admin-mobile-menu-open .gracious-sidebar {
+        transform: translateX(0);
+    }
+
+
+    /* -----------------------------------------------------
+       Overlay
+       ----------------------------------------------------- */
+
+    .gracious-mobile-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        display: block;
+
+        visibility: hidden;
+        opacity: 0;
+
+        background:
+            rgba(20, 15, 12, 0.48);
+
+        transition:
+            opacity 0.28s ease,
+            visibility 0.28s ease;
+
+        z-index: 1100;
+    }
+
+
+    body.admin-mobile-menu-open .gracious-mobile-overlay {
+        visibility: visible;
+        opacity: 1;
+    }
+
+
+    /* -----------------------------------------------------
+       Main Content
+       ----------------------------------------------------- */
+
+    body:not(.login) #main {
+        width: 100%;
+
+        margin-left: 0;
+
+        padding:
+            64px
+            0
+            0;
+    }
+
+
+    body:not(.login) #content {
+        width: 100%;
+
+        max-width: none;
+
+        margin: 0;
+
+        padding:
+            24px
+            16px
+            40px;
+
+        box-sizing: border-box;
+    }
+
+
+    body:not(.login) #content-main {
+        width: 100%;
+        max-width: none;
+    }
+
+
+    /* -----------------------------------------------------
+       Admin Branding
+       ----------------------------------------------------- */
+
+    body:not(.login) .gracious-admin-brand {
+        margin-left: 65px;
+    }
+
+
+    .gracious-admin-logo {
+        width:44px;
+        height:44px;
+
+        flex:0 0 44px;
+
+        object-fit:contain;
+    }
+
+
+    .gracious-admin-brand-text strong {
+        font-size: 13px;
+    }
+
+
+    .gracious-admin-brand-text small {
+        font-size: 8px;
+    }
+
+
+    /* -----------------------------------------------------
+       Sidebar Sections
+       ----------------------------------------------------- */
+
+    .sidebar-section {
+        margin-bottom: 24px;
+    }
+
+
+    .sidebar-link {
+        min-height: 46px;
+
+        padding:
+            0
+            12px;
+
+        font-size: 13px;
+    }
+
+
+    /* -----------------------------------------------------
+       Prevent Horizontal Overflow
+       ----------------------------------------------------- */
+
+    body:not(.login),
+    body:not(.login) #container,
+    body:not(.login) #main,
+    body:not(.login) #content {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+}
+
+
+/* =========================================================
+   ADMIN SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    body:not(.login) #content {
+        padding:
+            20px
+            12px
+            35px;
+    }
+
+
+    .gracious-mobile-menu-toggle {
+        left: 10px;
+    }
+
+
+    body:not(.login) .gracious-admin-brand {
+        margin-left: 58px;
+    }
+
+
+    .gracious-admin-brand-text small {
+        display: none;
+    }
+
+
+    .gracious-admin-logo {
+        width:42px;
+        height:42px;
+
+        flex:0 0 42px;
+
+        object-fit:contain;
     }
 }

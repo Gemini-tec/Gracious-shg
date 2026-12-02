@@ -9,11 +9,18 @@
 {% block branding %}
 <div id="site-name" class="gracious-admin-brand">
     <a href="{% url 'admin:index' %}">
-        <span class="gracious-admin-logo">G</span>
+
+        <img
+            src="{% static 'admin/images/gracious-logo.png' %}"
+            alt="Gracious SHG Logo"
+            class="gracious-admin-logo"
+        >
+
         <span class="gracious-admin-brand-text">
             <strong>GRACIOUS</strong>
             <small>SHG ADMINISTRATION</small>
         </span>
+
     </a>
 </div>
 {% endblock %}
@@ -21,11 +28,36 @@
 {% block extrastyle %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'admin/css/gracious-admin.css' %}">
+    <script src="{% static 'admin/js/gracious-admin.js' %}"></script>
 {% endblock %}
 
 {% block nav-global %}
+
 {% if user.is_authenticated %}
-<nav class="gracious-sidebar">
+
+<button
+    type="button"
+    class="gracious-mobile-menu-toggle"
+    aria-label="Open navigation"
+    aria-controls="gracious-admin-sidebar"
+    aria-expanded="false"
+>
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+
+<div
+    class="gracious-mobile-overlay"
+    aria-hidden="true"
+></div>
+
+
+<nav
+    id="gracious-admin-sidebar"
+    class="gracious-sidebar"
+>
 
     <div class="sidebar-section">
         <span class="sidebar-section-title">OVERVIEW</span>
@@ -74,8 +106,12 @@
             <span class="sidebar-icon">T</span>
             <span>Transactions</span>
         </a>
+
     </div>
 
 </nav>
+
 {% endif %}
+
 {% endblock %}
+
