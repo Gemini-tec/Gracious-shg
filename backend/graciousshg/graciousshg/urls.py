@@ -13,6 +13,7 @@ urlpatterns = [
     
     path('api/transactions/', include('transactions.urls')),
     
+    path('api/assistant/', include('assistant.urls')),
     # PAYMENT URLS
     path('api/payments/', include('payments.urls')),
     # MPESA URLS

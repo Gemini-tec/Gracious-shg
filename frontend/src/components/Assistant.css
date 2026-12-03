@@ -1,0 +1,481 @@
+/* =========================================================
+   GRACIOUS AI ASSISTANT
+   Floating assistant shell
+   ========================================================= */
+
+.gracious-assistant {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 5000;
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   FLOATING BUTTON
+   ========================================================= */
+
+.gracious-assistant-toggle {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: var(--gracious-brown, #3b2a1f);
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 28px rgba(59, 42, 31, 0.22),
+        0 3px 8px rgba(59, 42, 31, 0.12);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.gracious-assistant-toggle:hover {
+    transform: translateY(-2px);
+
+    background: var(--gracious-brown-light, #5a4030);
+
+    box-shadow:
+        0 14px 32px rgba(59, 42, 31, 0.26),
+        0 4px 10px rgba(59, 42, 31, 0.14);
+}
+
+
+/* =========================================================
+   ASSISTANT — OPEN STATE
+   ========================================================= */
+
+.gracious-assistant-toggle.is-open {
+    background: var(--gracious-gold, #b8860b);
+
+    box-shadow:
+        0 10px 28px rgba(184, 134, 11, 0.24),
+        0 3px 8px rgba(59, 42, 31, 0.10);
+}
+
+
+.gracious-assistant-toggle.is-open:hover {
+    background: var(--gracious-gold-light, #d4a72c);
+}
+
+
+.gracious-assistant-toggle.is-open .assistant-toggle-icon {
+    font-size: 18px;
+}
+
+
+.assistant-toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   ASSISTANT PANEL
+   ========================================================= */
+
+.gracious-assistant-panel {
+    position: absolute;
+
+    right: 0;
+    bottom: 72px;
+
+    width: 370px;
+    max-width: calc(100vw - 32px);
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(59, 42, 31, 0.10);
+    border-radius: 18px;
+
+    box-shadow:
+        0 24px 60px rgba(59, 42, 31, 0.16),
+        0 6px 18px rgba(59, 42, 31, 0.08);
+
+    animation: graciousAssistantOpen 0.22s ease-out;
+}
+
+
+@keyframes graciousAssistantOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   ASSISTANT HEADER
+   ========================================================= */
+
+.gracious-assistant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 18px;
+
+    background: var(--gracious-brown, #3b2a1f);
+    color: #ffffff;
+}
+
+
+.gracious-assistant-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+
+.gracious-assistant-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 36px;
+
+    border-radius: 10px;
+
+    background: rgba(212, 167, 44, 0.16);
+    color: var(--gracious-gold-light, #d4a72c);
+
+    font-size: 18px;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(212, 167, 44, 0.08);
+}
+
+
+.gracious-assistant-icon i {
+    line-height: 1;
+}
+
+
+.gracious-assistant-brand strong {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+.gracious-assistant-brand span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+
+.gracious-assistant-close {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+
+.gracious-assistant-close:hover {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ASSISTANT BODY
+   ========================================================= */
+
+.gracious-assistant-body {
+    padding: 20px 18px 18px;
+
+    background: #ffffff;
+}
+
+
+.gracious-assistant-welcome {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    margin-bottom: 18px;
+}
+
+
+.gracious-assistant-welcome-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 34px;
+
+    border-radius: 10px;
+
+    background: rgba(184, 134, 11, 0.10);
+    color: var(--gracious-gold, #b8860b);
+
+    font-size: 16px;
+}
+
+
+.gracious-assistant-welcome strong {
+    display: block;
+
+    color: var(--gracious-brown, #3b2a1f);
+
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+
+.gracious-assistant-welcome p {
+    margin: 4px 0 0;
+
+    color: #77716b;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   SUGGESTED QUESTIONS
+   ========================================================= */
+
+.gracious-assistant-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.gracious-assistant-suggestions button {
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border: 1px solid #e7e1d8;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #3b2a1f;
+
+    text-align: left;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.gracious-assistant-suggestions button:hover {
+    border-color: rgba(184, 134, 11, 0.45);
+
+    background: #faf8f3;
+
+    transform: translateX(2px);
+}
+
+
+/* =========================================================
+   ASSISTANT INPUT
+   ========================================================= */
+
+.gracious-assistant-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px;
+
+    border-top: 1px solid #eee9e2;
+
+    background: #faf9f6;
+}
+
+
+.gracious-assistant-input input {
+    min-width: 0;
+    flex: 1;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: 1px solid #e2ddd5;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #2f2a26;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+.gracious-assistant-input input::placeholder {
+    color: #99928b;
+}
+
+
+.gracious-assistant-input input:focus {
+    border-color: rgba(184, 134, 11, 0.55);
+
+    box-shadow:
+        0 0 0 3px rgba(184, 134, 11, 0.08);
+}
+
+
+.gracious-assistant-input > button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 40px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: var(--gracious-brown, #3b2a1f);
+    color: #ffffff;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.gracious-assistant-input > button:hover {
+    background: var(--gracious-brown-light, #5a4030);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .gracious-assistant {
+        right: 16px;
+        bottom: 16px;
+    }
+
+
+    .gracious-assistant-toggle {
+        width: 54px;
+        height: 54px;
+    }
+
+
+    .gracious-assistant-panel {
+        right: 0;
+        bottom: 66px;
+
+        width: min(370px, calc(100vw - 32px));
+
+        border-radius: 16px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .gracious-assistant {
+        right: 12px;
+        bottom: 12px;
+    }
+
+
+    .gracious-assistant-toggle {
+        width: 52px;
+        height: 52px;
+    }
+
+
+    .gracious-assistant-panel {
+        right: -4px;
+        bottom: 64px;
+
+        width: calc(100vw - 24px);
+        max-width: none;
+    }
+
+}
+

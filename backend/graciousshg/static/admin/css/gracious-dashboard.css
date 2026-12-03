@@ -23,6 +23,8 @@
 .gracious-dashboard {
     width: 100%;
     color: var(--dashboard-text);
+    position: relative;
+    z-index: 1;
 }
 
 

@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 
 import { AuthProvider } from './context/AuthContext'
 
+import Assistant from './components/Assistant'
+
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 
@@ -18,6 +20,7 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <App />
+        <Assistant />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
