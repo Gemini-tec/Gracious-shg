@@ -122,7 +122,7 @@ function Dashboard() {
                     </span>
 
                     <h1>
-                        Welcome Back,
+                        Welcome Back,{' '}
                         <span>
                             {dashboard?.full_name || 'Member'}.
                         </span>

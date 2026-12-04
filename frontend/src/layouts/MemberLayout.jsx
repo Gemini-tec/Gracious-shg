@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 import logo from '../assets/gracious-logo.png'
@@ -9,6 +9,19 @@ import './MemberLayout.css'
 function MemberLayout() {
     const { user, logout } = useAuth()
     const navigate = useNavigate()
+    const location = useLocation()
+
+    const pageTitles = {
+    '/member/dashboard': 'Dashboard',
+    '/member/savings': 'Savings',
+    '/member/loans': 'Loans',
+    '/member/transactions': 'Transactions',
+    '/member/payments': 'Payments',
+    '/member/profile': 'Profile',
+    }
+
+    const pageTitle =
+    pageTitles[location.pathname] || 'Member Portal'
 
     const [menuOpen, setMenuOpen] = useState(false)
 
@@ -138,7 +151,7 @@ function MemberLayout() {
                         </span>
 
                         <h1>
-                            Welcome, {user?.full_name || 'Member'}
+                            {pageTitle}
                         </h1>
                     </div>
 
