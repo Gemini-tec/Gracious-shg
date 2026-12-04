@@ -511,3 +511,46 @@ export async function getPayment(
 
   return data
 }
+ 
+/* ========================================
+   GRACIOUS ASSISTANT
+======================================== */
+
+export async function sendAssistantMessage(
+  message
+) {
+  const csrfToken = await getCsrfToken()
+
+  const response = await fetch(
+    `${API_BASE_URL}/assistant/`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken,
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        message: message,
+      }),
+    }
+  )
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    console.error(
+      'Assistant API error:',
+      {
+        status: response.status,
+        data: data,
+      }
+    )
+
+    throw new Error(
+      data.detail ||
+      `Assistant request failed (${response.status}).`
+    )
+  }
+  return data
+}

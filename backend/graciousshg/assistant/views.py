@@ -2,18 +2,17 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from members.models import Member
+from assistant.dispatcher import dispatch_ai_assistant_message
+from assistant.tools import get_my_profile
 
 
 class AssistantView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        member = Member.objects.filter(
-            user=request.user
-        ).first()
+        profile = get_my_profile(request.user)
 
-        if member is None:
+        if profile is None:
             return Response(
                 {
                     'detail': (
@@ -27,17 +26,15 @@ class AssistantView(APIView):
         return Response({
             'message': 'Gracious Assistant is ready.',
             'member': {
-                'membership_number': member.membership_number,
-                'name': member.user.get_full_name(),
+                'membership_number': profile['membership_number'],
+                'name': profile['full_name'],
             },
         })
 
     def post(self, request):
-        member = Member.objects.filter(
-            user=request.user
-        ).first()
+        profile = get_my_profile(request.user)
 
-        if member is None:
+        if profile is None:
             return Response(
                 {
                     'detail': (
@@ -58,15 +55,12 @@ class AssistantView(APIView):
                 status=400
             )
 
+        result = dispatch_ai_assistant_message(
+            message,
+            request.user
+        )
+
         return Response({
-            'message': (
-                'I received your message. '
-                'The Gracious Assistant is being prepared '
-                'to answer it.'
-            ),
-            'member': {
-                'membership_number': member.membership_number,
-                'name': member.user.get_full_name(),
-            },
-            'user_message': message,
+            'message': message,
+            'result': result,
         })
