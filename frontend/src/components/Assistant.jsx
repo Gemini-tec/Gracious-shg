@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import ReactMarkdown from 'react-markdown'
+
 import { sendAssistantMessage } from '../services/api'
 
 import './Assistant.css'
@@ -234,7 +236,13 @@ function Assistant() {
                                         >
 
                                             <div>
-                                                {message.content}
+                                                {message.role === 'assistant' ? (
+                                                    <ReactMarkdown>
+                                                        {message.content}
+                                                    </ReactMarkdown>
+                                                ) : (
+                                                    message.content
+                                                )}
                                             </div>
 
                                         </div>
