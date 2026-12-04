@@ -6,7 +6,7 @@
 .gracious-assistant {
     position: fixed;
     right: 24px;
-    bottom: 24px;
+    bottom: 44px;
     z-index: 5000;
     font-family: inherit;
 }
@@ -433,7 +433,7 @@
 
     .gracious-assistant {
         right: 16px;
-        bottom: 16px;
+        bottom: 32px;
     }
 
 
@@ -459,7 +459,7 @@
 
     .gracious-assistant {
         right: 12px;
-        bottom: 12px;
+        bottom: 28px;
     }
 
 
@@ -479,3 +479,82 @@
 
 }
 
+/* ========================================
+   ASSISTANT PANEL SIZE & SCROLLING
+======================================== */
+
+.gracious-assistant-panel {
+    height: 560px;
+    max-height: min(
+        560px,
+        calc(100vh - 110px)
+    );
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.gracious-assistant-body {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+}
+
+
+.gracious-assistant-messages {
+    min-height: 100%;
+    overflow: visible;
+}
+
+
+.gracious-assistant-message > div {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* ========================================
+   ASSISTANT SCROLLBAR
+======================================== */
+
+.gracious-assistant-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.gracious-assistant-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.gracious-assistant-body::-webkit-scrollbar-thumb {
+    background: rgba(59, 42, 31, 0.25);
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   MOBILE ASSISTANT SIZE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .gracious-assistant-panel {
+        height: 70vh;
+        max-height: 70vh;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .gracious-assistant-panel {
+        height: calc(100vh - 100px);
+        max-height: calc(100vh - 100px);
+    }
+
+}
