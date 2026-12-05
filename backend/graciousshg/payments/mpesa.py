@@ -1,5 +1,6 @@
 import base64
 from datetime import datetime
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -83,6 +84,22 @@ def initiate_stk_push(
 
     shortcode = str(settings.MPESA_SHORTCODE)
 
+    callback_url = settings.MPESA_CALLBACK_URL
+
+    callback_parts = urlparse(
+        callback_url or ''
+    )
+
+    print(
+        'MPESA CALLBACK CONFIG:',
+        {
+            'configured': bool(callback_url),
+            'scheme': callback_parts.scheme,
+            'host': callback_parts.netloc,
+            'path': callback_parts.path,
+        }
+    )
+
     payload = {
         'BusinessShortCode': shortcode,
         'Password': password,
@@ -92,7 +109,7 @@ def initiate_stk_push(
         'PartyA': phone_number,
         'PartyB': shortcode,
         'PhoneNumber': phone_number,
-        'CallBackURL': settings.MPESA_CALLBACK_URL,
+        'CallBackURL': callback_url,
         'AccountReference': account_reference,
         'TransactionDesc': transaction_description,
     }
