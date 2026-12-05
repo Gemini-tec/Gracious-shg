@@ -83,6 +83,11 @@ def initiate_stk_push(
     }
 
     shortcode = str(settings.MPESA_SHORTCODE)
+    
+    print(
+        'MPESA ENVIRONMENT:',
+        settings.MPESA_ENVIRONMENT
+    )
 
     callback_url = settings.MPESA_CALLBACK_URL
 
