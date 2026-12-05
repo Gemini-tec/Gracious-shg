@@ -111,11 +111,6 @@ class MemberPaymentsView(APIView):
                 transaction_description=transaction_description
             )
 
-            print(
-                'MPESA RESPONSE:',
-                mpesa_response
-            )
-
             payment.merchant_request_id = (
                 mpesa_response.get(
                     'MerchantRequestID'
@@ -238,15 +233,6 @@ def mpesa_callback(request):
                 'ResultDesc',
                 ''
             )
-        )
-
-        print(
-            'MPESA CALLBACK RESULT:',
-            {
-                'checkout_request_id': checkout_request_id,
-                'result_code': result_code,
-                'result_description': result_desc,
-            }
         )
 
         if not checkout_request_id:

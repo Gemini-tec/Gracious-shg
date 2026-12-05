@@ -1,6 +1,5 @@
 import base64
 from datetime import datetime
-from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -94,25 +93,6 @@ def initiate_stk_push(
         settings.MPESA_CALLBACK_URL
     )
 
-    callback_parts = urlparse(
-        callback_url or ''
-    )
-
-    print(
-        'MPESA ENVIRONMENT:',
-        settings.MPESA_ENVIRONMENT
-    )
-
-    print(
-        'MPESA CALLBACK CONFIG:',
-        {
-            'configured': bool(callback_url),
-            'scheme': callback_parts.scheme,
-            'host': callback_parts.netloc,
-            'path': callback_parts.path,
-        }
-    )
-
     if settings.MPESA_ENVIRONMENT == 'production':
         till_number = str(
             settings.MPESA_TILL_NUMBER
@@ -123,15 +103,6 @@ def initiate_stk_push(
         )
 
         party_b = till_number
-
-        print(
-            'MPESA PRODUCTION MERCHANT CONFIG:',
-            {
-                'business_shortcode': shortcode,
-                'till_number': till_number,
-                'transaction_type': transaction_type,
-            }
-        )
 
     else:
         transaction_type = (
