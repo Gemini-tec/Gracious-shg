@@ -4,7 +4,6 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import requests
-
 from django.conf import settings
 
 
@@ -69,30 +68,39 @@ def initiate_stk_push(
 ):
     access_token = get_mpesa_access_token()
 
-    password, timestamp = generate_mpesa_password()
+    password, timestamp = (
+        generate_mpesa_password()
+    )
 
     base_url = get_mpesa_base_url()
 
     url = (
-        f'{base_url}/mpesa/stkpush/v1/processrequest'
+        f'{base_url}'
+        '/mpesa/stkpush/v1/processrequest'
     )
 
     headers = {
-        'Authorization': f'Bearer {access_token}',
-        'Content-Type': 'application/json',
+        'Authorization': (
+            f'Bearer {access_token}'
+        ),
+        'Content-Type': 'application/json'
     }
 
-    shortcode = str(settings.MPESA_SHORTCODE)
-    
-    print(
-        'MPESA ENVIRONMENT:',
-        settings.MPESA_ENVIRONMENT
+    shortcode = str(
+        settings.MPESA_SHORTCODE
     )
 
-    callback_url = settings.MPESA_CALLBACK_URL
+    callback_url = (
+        settings.MPESA_CALLBACK_URL
+    )
 
     callback_parts = urlparse(
         callback_url or ''
+    )
+
+    print(
+        'MPESA ENVIRONMENT:',
+        settings.MPESA_ENVIRONMENT
     )
 
     print(
@@ -105,14 +113,41 @@ def initiate_stk_push(
         }
     )
 
+    if settings.MPESA_ENVIRONMENT == 'production':
+        till_number = str(
+            settings.MPESA_TILL_NUMBER
+        )
+
+        transaction_type = (
+            'CustomerBuyGoodsOnline'
+        )
+
+        party_b = till_number
+
+        print(
+            'MPESA PRODUCTION MERCHANT CONFIG:',
+            {
+                'business_shortcode': shortcode,
+                'till_number': till_number,
+                'transaction_type': transaction_type,
+            }
+        )
+
+    else:
+        transaction_type = (
+            'CustomerPayBillOnline'
+        )
+
+        party_b = shortcode
+
     payload = {
         'BusinessShortCode': shortcode,
         'Password': password,
         'Timestamp': timestamp,
-        'TransactionType': 'CustomerPayBillOnline',
+        'TransactionType': transaction_type,
         'Amount': int(amount),
         'PartyA': phone_number,
-        'PartyB': shortcode,
+        'PartyB': party_b,
         'PhoneNumber': phone_number,
         'CallBackURL': callback_url,
         'AccountReference': account_reference,
@@ -128,7 +163,8 @@ def initiate_stk_push(
 
     if not response.ok:
         raise Exception(
-            f'Safaricom error {response.status_code}: '
+            'M-Pesa STK Push failed: '
+            f'{response.status_code} '
             f'{response.text}'
         )
 
@@ -136,28 +172,39 @@ def initiate_stk_push(
 
 
 def query_stk_push(checkout_request_id):
-    access_token = get_mpesa_access_token()
+    access_token = (
+        get_mpesa_access_token()
+    )
 
-    password, timestamp = generate_mpesa_password()
+    password, timestamp = (
+        generate_mpesa_password()
+    )
 
     base_url = get_mpesa_base_url()
 
     url = (
-        f'{base_url}/mpesa/stkpushquery/v1/query'
+        f'{base_url}'
+        '/mpesa/stkpushquery/v1/query'
     )
 
     headers = {
-        'Authorization': f'Bearer {access_token}',
-        'Content-Type': 'application/json',
+        'Authorization': (
+            f'Bearer {access_token}'
+        ),
+        'Content-Type': 'application/json'
     }
 
-    shortcode = str(settings.MPESA_SHORTCODE)
+    shortcode = str(
+        settings.MPESA_SHORTCODE
+    )
 
     payload = {
         'BusinessShortCode': shortcode,
         'Password': password,
         'Timestamp': timestamp,
-        'CheckoutRequestID': checkout_request_id,
+        'CheckoutRequestID': (
+            checkout_request_id
+        ),
     }
 
     response = requests.post(
@@ -169,7 +216,8 @@ def query_stk_push(checkout_request_id):
 
     if not response.ok:
         raise Exception(
-            f'Safaricom error {response.status_code}: '
+            'M-Pesa STK Query failed: '
+            f'{response.status_code} '
             f'{response.text}'
         )
 
