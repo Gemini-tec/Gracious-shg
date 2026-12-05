@@ -240,6 +240,15 @@ def mpesa_callback(request):
             )
         )
 
+        print(
+            'MPESA CALLBACK RESULT:',
+            {
+                'checkout_request_id': checkout_request_id,
+                'result_code': result_code,
+                'result_description': result_desc,
+            }
+        )
+
         if not checkout_request_id:
             return JsonResponse(
                 {
