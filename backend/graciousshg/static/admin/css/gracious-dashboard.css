@@ -22,9 +22,13 @@
 
 .gracious-dashboard {
     width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 30px 36px 42px;
     color: var(--dashboard-text);
     position: relative;
     z-index: 1;
+    box-sizing: border-box;
 }
 
 
@@ -37,7 +41,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 30px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .dashboard-eyebrow,
@@ -98,7 +102,8 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 22px;
+    width: 100%;
+    margin-bottom: 28px;
 }
 
 .kpi-card {
@@ -199,9 +204,20 @@
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(310px, 0.85fr);
-    gap: 22px;
-    margin-bottom: 22px;
+    grid-template-columns: minmax(0, 1.9fr) minmax(370px, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin-bottom: 28px;
+    box-sizing: border-box;
+}
+
+.dashboard-grid > * {
+    min-width: 0;
+    width: 100%;
+}
+
+.dashboard-grid .dashboard-panel {
+    width: 100%;
 }
 
 .secondary-grid {
@@ -214,11 +230,13 @@
    ========================================================= */
 
 .dashboard-panel {
+    width: 100%;
     background: var(--dashboard-white);
     border: 1px solid var(--dashboard-border);
     border-radius: var(--dashboard-radius);
     box-shadow: var(--dashboard-shadow);
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .panel-header {
@@ -226,7 +244,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
-    padding: 23px 24px 0;
+    padding: 25px 28px 0;
 }
 
 .panel-header h2 {
@@ -291,7 +309,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    padding: 24px 24px 12px;
+    padding: 24px 28px 12px;
 }
 
 .chart-summary div {
@@ -322,7 +340,7 @@
 .main-chart-wrapper {
     position: relative;
     height: 310px;
-    padding: 10px 22px 20px;
+    padding: 10px 26px 20px;
 }
 
 .main-chart-wrapper canvas {
@@ -339,11 +357,19 @@
     min-height: 470px;
 }
 
+.status-panel,
+.loan-panel,
+.quick-access-panel {
+    width: 100%;
+    min-width: 0;
+}
+
 .status-chart-wrapper {
     position: relative;
     width: 100%;
     height: 260px;
     padding: 20px 35px 0;
+    box-sizing: border-box;
 }
 
 .status-chart-wrapper canvas {
@@ -355,7 +381,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0 24px 8px;
+    margin: 0 30px 8px;
     padding: 12px 14px;
     background: #faf8f4;
     border: 1px solid #eee8df;
@@ -377,7 +403,7 @@
 }
 
 .status-list {
-    padding: 5px 24px 22px;
+    padding: 5px 30px 24px;
 }
 
 .status-row {
@@ -434,7 +460,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    padding: 24px;
+    padding: 28px;
 }
 
 .mini-stat {
@@ -460,7 +486,7 @@
 .member-bar {
     display: flex;
     height: 10px;
-    margin: 0 24px 25px;
+    margin: 0 28px 28px;
     border-radius: 99px;
     background: #eee9e1;
     overflow: hidden;
@@ -486,7 +512,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-    padding: 24px;
+    padding: 28px 30px;
 }
 
 .loan-status-grid div {
@@ -516,11 +542,11 @@
    ========================================================= */
 
 .activity-panel {
-    margin-bottom: 22px;
+    margin-bottom: 28px;
 }
 
 .activity-table-wrapper {
-    padding: 20px 24px 24px;
+    padding: 22px 28px 28px;
     overflow-x: auto;
 }
 
@@ -617,7 +643,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
-    padding: 22px 24px 24px;
+    padding: 24px 30px 28px;
 }
 
 .shortcut-grid a {
@@ -661,8 +687,14 @@
 
 @media (max-width: 1200px) {
 
+    .gracious-dashboard {
+        max-width: 100%;
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
     .dashboard-kpis {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .dashboard-grid {
@@ -670,11 +702,40 @@
     }
 
     .secondary-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .shortcut-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .gracious-dashboard {
+        padding: 26px 24px 36px;
+    }
+
+    .dashboard-heading {
+        gap: 24px;
+    }
+
+    .dashboard-kpis {
+        gap: 16px;
+    }
+
+    .dashboard-grid {
+        gap: 20px;
+    }
+
+    .secondary-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 }
 
@@ -686,9 +747,12 @@
 @media (max-width: 700px) {
 
     .gracious-dashboard {
-        width: 100% !important;
-        max-width: 100% !important;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 22px 16px 30px;
         overflow: hidden;
+        box-sizing: border-box;
     }
 
 
@@ -722,7 +786,7 @@
     .dashboard-kpis {
         grid-template-columns: 1fr;
         gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
 
     .kpi-card {
@@ -740,7 +804,7 @@
     .dashboard-grid {
         grid-template-columns: 1fr;
         gap: 16px;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
 
     .secondary-grid {
@@ -822,13 +886,11 @@
     }
 
     .status-total {
-        margin:
-            0 18px 8px;
+        margin: 0 18px 8px;
     }
 
     .status-list {
-        padding:
-            5px 18px 18px;
+        padding: 5px 18px 18px;
     }
 
 
@@ -845,8 +907,7 @@
     }
 
     .member-bar {
-        margin:
-            0 18px 20px;
+        margin: 0 18px 20px;
     }
 
 
@@ -870,9 +931,7 @@
     /* Activity Table */
 
     .activity-table-wrapper {
-        padding:
-            15px 14px 18px;
-
+        padding: 15px 14px 18px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -887,44 +946,10 @@
     .shortcut-grid {
         grid-template-columns: 1fr;
         gap: 9px;
-        padding:
-            17px 18px 18px;
+        padding: 17px 18px 18px;
     }
 
     .shortcut-grid a {
         padding: 15px;
     }
-}
-
-/* =========================================================
-   DASHBOARD — FULL AVAILABLE WIDTH
-   ========================================================= */
-
-.gracious-dashboard {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box;
-}
-
-.dashboard-heading {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.dashboard-grid {
-    width: 100% !important;
-    max-width: none !important;
-    box-sizing: border-box;
-}
-
-.dashboard-panel {
-    box-sizing: border-box;
-}
-
-.kpi-grid {
-    width: 100% !important;
-    max-width: none !important;
-    box-sizing: border-box;
 }

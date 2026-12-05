@@ -655,7 +655,7 @@ body:not(.login) .gracious-dashboard {
 
     margin: 0 !important;
 
-    padding: 0 !important;
+    padding: 0 28px 32px !important;
 
     box-sizing: border-box;
 }
