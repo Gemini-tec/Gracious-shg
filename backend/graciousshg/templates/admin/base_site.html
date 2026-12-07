@@ -195,6 +195,27 @@ aria-expanded="false"
 
 </div>
 
+<div class="sidebar-section">
+
+    <span class="sidebar-section-title">
+        COMMUNICATION
+    </span>
+
+    <a
+        href="{% url 'admin:contact_contactmessage_changelist' %}"
+        class="sidebar-link"
+    >
+        <span class="sidebar-icon">
+            <i class="bi bi-envelope-fill"></i>
+        </span>
+
+        <span>
+            Contact Messages
+        </span>
+    </a>
+
+</div>
+
 </nav>
 
 {% if user.is_staff %}
