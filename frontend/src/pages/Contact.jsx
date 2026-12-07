@@ -1,7 +1,78 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { submitContactMessage } from '../services/api'
 import './Contact.css'
 
 function Contact() {
+
+    const [formData, setFormData] = useState({
+        full_name: '',
+        phone: '',
+        email: '',
+        subject: '',
+        message: '',
+    })
+
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [successMessage, setSuccessMessage] = useState('')
+    const [errorMessage, setErrorMessage] = useState('')
+
+    function handleChange(event) {
+        const {
+            name,
+            value,
+        } = event.target
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value,
+        }))
+
+        setSuccessMessage('')
+        setErrorMessage('')
+    }
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+
+        setSuccessMessage('')
+        setErrorMessage('')
+        setIsSubmitting(true)
+
+        try {
+            const response = await submitContactMessage(
+                formData
+            )
+
+            setSuccessMessage(
+                response.message ||
+                'Your message has been received. We will get back to you soon.'
+            )
+
+            setFormData({
+                full_name: '',
+                phone: '',
+                email: '',
+                subject: '',
+                message: '',
+            })
+
+        } catch (error) {
+            console.error(
+                'Contact form error:',
+                error
+            )
+
+            setErrorMessage(
+                error.message ||
+                'Unable to send your message. Please try again.'
+            )
+
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+
     return (
         <main className="contact-page">
 
@@ -136,7 +207,7 @@ function Contact() {
                         <div className="col-lg-7">
                             <div className="contact-form-card">
 
-                                <form>
+                                <form onSubmit={handleSubmit}>
 
                                     <div className="row g-4">
 
@@ -148,7 +219,11 @@ function Contact() {
                                             <input
                                                 type="text"
                                                 id="name"
+                                                name="full_name"
+                                                value={formData.full_name}
+                                                onChange={handleChange}
                                                 placeholder="Enter your name"
+                                                required
                                             />
                                         </div>
 
@@ -160,6 +235,9 @@ function Contact() {
                                             <input
                                                 type="tel"
                                                 id="phone"
+                                                name="phone"
+                                                value={formData.phone}
+                                                onChange={handleChange}
                                                 placeholder="Enter your phone number"
                                             />
                                         </div>
@@ -172,7 +250,11 @@ function Contact() {
                                             <input
                                                 type="email"
                                                 id="email"
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
                                                 placeholder="Enter your email"
+                                                required
                                             />
                                         </div>
 
@@ -184,7 +266,11 @@ function Contact() {
                                             <input
                                                 type="text"
                                                 id="subject"
+                                                name="subject"
+                                                value={formData.subject}
+                                                onChange={handleChange}
                                                 placeholder="What is your enquiry about?"
+                                                required
                                             />
                                         </div>
 
@@ -195,18 +281,66 @@ function Contact() {
 
                                             <textarea
                                                 id="message"
+                                                name="message"
                                                 rows="6"
+                                                value={formData.message}
+                                                onChange={handleChange}
                                                 placeholder="Write your message here..."
+                                                required
                                             ></textarea>
                                         </div>
+
+                                        {successMessage && (
+                                            <div className="col-12">
+                                                <div
+                                                    className="contact-form-message contact-form-success"
+                                                    role="status"
+                                                >
+                                                    <i className="bi bi-check-circle"></i>
+
+                                                    <span>
+                                                        {successMessage}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {errorMessage && (
+                                            <div className="col-12">
+                                                <div
+                                                    className="contact-form-message contact-form-error"
+                                                    role="alert"
+                                                >
+                                                    <i className="bi bi-exclamation-circle"></i>
+
+                                                    <span>
+                                                        {errorMessage}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        )}
 
                                         <div className="col-12">
                                             <button
                                                 type="submit"
                                                 className="contact-submit"
+                                                disabled={isSubmitting}
                                             >
-                                                Send Message
-                                                <i className="bi bi-arrow-right"></i>
+                                                {isSubmitting ? (
+                                                    <>
+                                                        Sending Message
+                                                        <span
+                                                            className="spinner-border spinner-border-sm"
+                                                            role="status"
+                                                            aria-hidden="true"
+                                                        ></span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        Send Message
+                                                        <i className="bi bi-arrow-right"></i>
+                                                    </>
+                                                )}
                                             </button>
                                         </div>
 
@@ -268,4 +402,4 @@ function Contact() {
     )
 }
 
-export default Contact;
+export default Contact

@@ -87,6 +87,7 @@ INSTALLED_APPS = [
     'transactions',
     'payments',
     'assistant',
+    'contact',
 ]
 
 

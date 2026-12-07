@@ -511,6 +511,40 @@ export async function getPayment(
 
   return data
 }
+/* ========================================
+   CONTACT
+======================================== */
+
+export async function submitContactMessage(
+  formData
+) {
+  const csrfToken = await getCsrfToken()
+
+  const response = await fetch(
+    `${API_BASE_URL}/contact/`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken,
+      },
+      credentials: 'include',
+      body: JSON.stringify(formData),
+    }
+  )
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(
+      data.error ||
+      data.detail ||
+      'Unable to send your message.'
+    )
+  }
+
+  return data
+}
  
 /* ========================================
    GRACIOUS ASSISTANT
