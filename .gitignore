@@ -35,3 +35,4 @@ production_data.json
 
 # Django collected static files
 staticfiles/
+.vercel
